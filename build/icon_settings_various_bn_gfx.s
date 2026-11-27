@@ -8,7 +8,7 @@
 @	+ 5 tiles not compressed
 @	Total size: 32 + 160 = 192
 @
-@	Time-stamp: 2026-11-17, 20:38:30
+@	Time-stamp: 2026-11-18, 09:34:43
 @	Exported by Cearn's GBA Image Transmogrifier, v0.9.2
 @	( http://www.coranac.com/projects/#grit )
 @
