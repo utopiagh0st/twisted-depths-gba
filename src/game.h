@@ -23,6 +23,7 @@
 #include "bn_sprite_font.h"
 #include "title_screen.h"
 #include "save_data_struct.h"
+#include "dialogue.h"
 
 class Game {
 public:
@@ -73,6 +74,7 @@ private:
     bn::optional<bn::regular_bg_ptr> _bg_fallen_sunset;
 
     bn::optional<TitleScreen> _title_screen;
+    bn::optional<Dialogue> _dialogue;
 };
 
 #endif

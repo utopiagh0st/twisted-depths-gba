@@ -10,7 +10,8 @@ namespace bn::music_items
     constexpr inline music_item btears(2);
     constexpr inline music_item dark_experience(3);
     constexpr inline music_item lamour_toujours_remix(4);
-    constexpr inline music_item popkorn(5);
+    constexpr inline music_item moonsick_burg(5);
+    constexpr inline music_item popkorn(6);
 }
 
 #endif

@@ -89,7 +89,9 @@ main.o: C:/butano-master/games/twisted-depths-gba/src/main.cpp \
  C:/butano-master/butano/include/bn_sram.h \
  C:/butano-master/butano/hw/include/bn_hw_sram_constants.h \
  C:/butano-master/butano/include/bn_common.h \
- C:/butano-master/games/twisted-depths-gba/src/save_data_struct.h
+ C:/butano-master/games/twisted-depths-gba/src/save_data_struct.h \
+ C:/butano-master/games/twisted-depths-gba/src/dialogue.h \
+ C:/butano-master/butano/include/bn_string_view.h
 C:/butano-master/butano/include/bn_core.h:
 C:/butano-master/butano/include/bn_span.h:
 C:/butano-master/butano/include/bn_array.h:
@@ -181,3 +183,5 @@ C:/butano-master/butano/include/bn_sram.h:
 C:/butano-master/butano/hw/include/bn_hw_sram_constants.h:
 C:/butano-master/butano/include/bn_common.h:
 C:/butano-master/games/twisted-depths-gba/src/save_data_struct.h:
+C:/butano-master/games/twisted-depths-gba/src/dialogue.h:
+C:/butano-master/butano/include/bn_string_view.h:

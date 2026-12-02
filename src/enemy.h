@@ -64,6 +64,8 @@ private:
     int _i_frames;
     int _i_frames_counter;
 
+    int _hitbox_width, _hitbox_height, _hitbox_x_offset, _hitbox_y_offset;
+
     bn::sprite_ptr _damage_sprite;
     bn::optional<bn::sprite_animate_action<9>> _damage_anim;
     //Functions
@@ -72,7 +74,7 @@ private:
     void move_towards(bn::fixed_point final_pos);
     void deaccelerate();
     void cap_velocity();
-    void spawn_projectile(bn::fixed_point target, bn::vector<Projectile, max_projectiles>& projectiles);
+    void spawn_projectile(bn::vector<Projectile, max_projectiles>& projectiles, bn::fixed_point target, bn::fixed speed, bn::fixed range, bn::fixed knockback, bn::fixed_point offset);
 
     //updates
     void limecat_update(int top_bnd, int bottom_bnd, int left_bnd, int right_bnd, bn::fixed_point player_pos, bn::vector<Obstacle, max_obstacles>& obstacles);

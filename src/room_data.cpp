@@ -35,6 +35,22 @@ const bn::array<RoomData, ROOM_LOOKUP_SIZE> ROOM_LOOKUP = {{ //Leveltype, roomty
     //UP
     {   LevelType::STREET, RoomType::U, bn::regular_bg_items::bg_street_u,
     {
+        {ObstacleType::Trashcan, bn::fixed_point(-48,48)},
+        {ObstacleType::Trashcan, bn::fixed_point(-32,16)},
+        {ObstacleType::Trashcan, bn::fixed_point(32,16)},
+        {ObstacleType::Trashcan, bn::fixed_point(48,16)}
+    }, 4,
+    {
+        {EnemyType::PepperGum, bn::fixed_point(-64,48)},
+        {EnemyType::PepperGum, bn::fixed_point(64,48)},
+        {EnemyType::PepperGum, bn::fixed_point(-32,48)},
+        {EnemyType::PepperGum, bn::fixed_point(32,48)},
+        {EnemyType::Plug, bn::fixed_point(-64,-48)},
+        {EnemyType::PepperGum, bn::fixed_point(64,48)},
+    }, 6},
+
+    {   LevelType::STREET, RoomType::U, bn::regular_bg_items::bg_street_u,
+    {
         {ObstacleType::Trashcan, bn::fixed_point(-48,-32)},
         {ObstacleType::Trashbag, bn::fixed_point(-48,-16)},
         {ObstacleType::Trashbag, bn::fixed_point(-48,0)},

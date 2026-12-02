@@ -58,6 +58,10 @@ Enemy::Enemy(EnemyType type, bn::fixed_point position, bn::random& rnd) :
     _type = type;
     _sprite.set_bg_priority(2);
     _sprite.set_z_order(1);
+    _hitbox_x_offset = -1;
+    _hitbox_y_offset = 1;
+    _hitbox_width = 8;
+    _hitbox_height = 9;
     initial_setup();
     if (_debug) {
         _spr_hitbox.emplace(bn::sprite_items::hitbox.create_sprite(position));
@@ -79,6 +83,10 @@ void Enemy::initial_setup() {
                 bn::array<uint16_t, 3>{ 0, 1, 2 }
             )
         );
+        _hitbox_x_offset = -1;
+        _hitbox_y_offset = 1;
+        _hitbox_width = 8;
+        _hitbox_height = 9;
         break;
     case EnemyType::Castabell:
         _friction = bn::fixed(0.2);
@@ -100,6 +108,10 @@ void Enemy::initial_setup() {
                 bn::array<uint16_t, 4>{ 0, 1, 0, 1 }
             )
         );
+        _hitbox_x_offset = 0;
+        _hitbox_y_offset = 6;
+        _hitbox_width = 13;
+        _hitbox_height = 12;
     break;
     default:
         _friction = bn::fixed(0.07);
@@ -124,10 +136,10 @@ bn::fixed_point Enemy::get_velocity() {
 }
 bn::rect Enemy::get_hitbox() {
     return bn::rect(
-    int(_position.x()-1),
-    int(_position.y()+1),
-    8,   // width8
-    9    // height9
+    int(_position.x() + _hitbox_x_offset),
+    int(_position.y() + _hitbox_y_offset),
+    _hitbox_width,   // width8
+    _hitbox_height    // height9
     );
 }
 void Enemy::set_alive(bool alive) {
@@ -246,8 +258,61 @@ void Enemy::update(int top_bnd, int bottom_bnd, int left_bnd, int right_bnd, bn:
     }
 }
 
+
+bool Enemy::bnd_collide(int top_bnd, int bottom_bnd, int left_bnd, int right_bnd) {
+    bool collided = false;
+    if (_position.y() < top_bnd) {
+        _position.set_y(top_bnd);
+        collided = true;
+    } else if (_position.y() > bottom_bnd) {
+        _position.set_y(bottom_bnd);
+        collided = true;
+    }
+    if (_position.x() < left_bnd) {
+        _position.set_x(left_bnd);
+        collided = true;
+    } else if (_position.x() > right_bnd) {
+        _position.set_x(right_bnd);
+        collided = true;
+    }
+    return collided;
+}
+
+bn::fixed Enemy::get_distance(bn::fixed_point final_pos) {
+    bn::fixed_point direction = final_pos - _position;
+    return bn::sqrt(direction.x() * direction.x() + direction.y() * direction.y());
+}
+
+void Enemy::move_towards(bn::fixed_point final_pos) {   //if it's done returns true
+    bn::fixed_point direction = final_pos - _position;
+    bn::fixed length = get_distance(final_pos);
+    if(length > _max_speed + 1) {
+        direction /= length;
+        _velocity += direction * _acceleration;
+    }   
+    cap_velocity();
+}
+void Enemy::spawn_projectile(bn::vector<Projectile, max_projectiles>& projectiles, bn::fixed_point target, bn::fixed speed, bn::fixed range, bn::fixed knockback, bn::fixed_point offset) {
+    if (projectiles.size() < max_projectiles) {
+        bn::fixed_point direction = (target - _position)/get_distance(target);
+        bn::fixed_point velocity = direction * speed;
+        projectiles.push_back(Projectile(ProjectileType::Bullet, ProjectileOwner::Enemy, _position + offset, velocity, 1, range, knockback));
+    }
+}
+
+void Enemy::deaccelerate() {
+    _velocity *= bn::fixed(1) - _friction;
+}
+
+void Enemy::cap_velocity() {
+    bn::fixed speed_sq = _velocity.x()*_velocity.x() + _velocity.y()*_velocity.y();
+    if (speed_sq > _max_speed*_max_speed) {
+        _velocity = (_velocity / bn::sqrt(speed_sq)) * _max_speed;
+    }
+}
+
 void Enemy::limecat_update(int top_bnd, int bottom_bnd, int left_bnd, int right_bnd, bn::fixed_point player_pos, bn::vector<Obstacle, max_obstacles>& obstacles) {
-     switch (_step) {
+        switch (_step) {
         case 0:
             _target = player_pos;
             _step++;
@@ -402,29 +467,6 @@ void Enemy::castabell_update(bn::vector<Obstacle, max_obstacles>& obstacles) {
 }
 void Enemy::plug_update(bn::fixed_point player_pos, bn::vector<Obstacle, max_obstacles>& obstacles, bn::vector<Projectile, max_projectiles>& projectiles) {
     if(!_dying) {
-        if (_facing_direction != 0 && _step < 6 && player_pos.y() < _position.y()) {
-            _sprite_anim.reset();
-            _sprite_anim.emplace(
-                bn::sprite_animate_action<4>::forever(
-                _sprite,
-                10,
-                bn::sprite_items::enemy_plug.tiles_item(),
-                bn::array<uint16_t, 4>{ 2, 3, 2, 3 }
-                )
-            );
-            _facing_direction = 0;
-        } else if (_facing_direction != 1 && _step < 6 && player_pos.y() > _position.y()) {
-            _sprite_anim.reset();
-            _sprite_anim.emplace(
-                bn::sprite_animate_action<4>::forever(
-                _sprite,
-                10,
-                bn::sprite_items::enemy_plug.tiles_item(),
-                bn::array<uint16_t, 4>{ 0, 1, 0, 1 }
-                )
-            );
-            _facing_direction = 1;
-        }
         switch (_step)
         {
         case 0: case 2: case 4:
@@ -437,24 +479,33 @@ void Enemy::plug_update(bn::fixed_point player_pos, bn::vector<Obstacle, max_obs
             }
             _cooldown--;
             break;
-        case 1: case 3: case 5: //pause
+        case 1: case 3: //pause
             deaccelerate();
             if(_cooldown == 0) {
-                if (_step == 5) {
-                    _cooldown = 0;
+                if (_step == 3 && _rnd.get_unbiased_int(10) < 5) {
+                    _step++;
                 } else {
-                    _cooldown = 40;
+                    _step = 2;
                 }
+                _cooldown = 40;
+            }
+            _cooldown--;
+            break;
+        case 5:
+            deaccelerate();
+            _sprite.set_tiles(bn::sprite_items::enemy_plug.tiles_item(), 4);
+            if(_cooldown == 0) {
                 _step++;
+                _cooldown = 0;
             }
             _cooldown--;
             break;
         case 6: case 8: case 10:
             deaccelerate();
             _target = player_pos;
-            spawn_projectile(_target, projectiles);
+            spawn_projectile(projectiles, _target, 1.5, 80, 5, bn::fixed_point(-3,5));
             _step++;
-            _cooldown = 15;
+            _cooldown = 10;
             break;
         case 7: case 9:
             deaccelerate();
@@ -468,6 +519,15 @@ void Enemy::plug_update(bn::fixed_point player_pos, bn::vector<Obstacle, max_obs
             if(_cooldown == 0) {
                 _step = 0;
                 _cooldown = 1;
+                _sprite_anim.reset();
+                _sprite_anim.emplace(
+                    bn::sprite_animate_action<4>::forever(
+                    _sprite,
+                    10,
+                    bn::sprite_items::enemy_plug.tiles_item(),
+                    bn::array<uint16_t, 4>{ 0, 1, 0, 1 }
+                    )
+                );
             }
             _cooldown--;
             break;
@@ -476,57 +536,5 @@ void Enemy::plug_update(bn::fixed_point player_pos, bn::vector<Obstacle, max_obs
         }
     } else {
         _alive = false;
-    }
-}
-
-bool Enemy::bnd_collide(int top_bnd, int bottom_bnd, int left_bnd, int right_bnd) {
-    bool collided = false;
-    if (_position.y() < top_bnd) {
-        _position.set_y(top_bnd);
-        collided = true;
-    } else if (_position.y() > bottom_bnd) {
-        _position.set_y(bottom_bnd);
-        collided = true;
-    }
-    if (_position.x() < left_bnd) {
-        _position.set_x(left_bnd);
-        collided = true;
-    } else if (_position.x() > right_bnd) {
-        _position.set_x(right_bnd);
-        collided = true;
-    }
-    return collided;
-}
-
-bn::fixed Enemy::get_distance(bn::fixed_point final_pos) {
-    bn::fixed_point direction = final_pos - _position;
-    return bn::sqrt(direction.x() * direction.x() + direction.y() * direction.y());
-}
-
-void Enemy::move_towards(bn::fixed_point final_pos) {   //if it's done returns true
-    bn::fixed_point direction = final_pos - _position;
-    bn::fixed length = get_distance(final_pos);
-    if(length > _max_speed + 1) {
-        direction /= length;
-        _velocity += direction * _acceleration;
-    }   
-    cap_velocity();
-}
-void Enemy::spawn_projectile(bn::fixed_point target, bn::vector<Projectile, max_projectiles>& projectiles) {
-    if (projectiles.size() < max_projectiles) {
-        bn::fixed_point direction = (target - _position)/get_distance(target);
-        bn::fixed_point velocity = direction * 3;
-        projectiles.push_back(Projectile(ProjectileType::Bullet, ProjectileOwner::Enemy, _position, velocity, 1, 60, 3));
-    }
-}
-
-void Enemy::deaccelerate() {
-    _velocity *= bn::fixed(1) - _friction;
-}
-
-void Enemy::cap_velocity() {
-    bn::fixed speed_sq = _velocity.x()*_velocity.x() + _velocity.y()*_velocity.y();
-    if (speed_sq > _max_speed*_max_speed) {
-        _velocity = (_velocity / bn::sqrt(speed_sq)) * _max_speed;
     }
 }

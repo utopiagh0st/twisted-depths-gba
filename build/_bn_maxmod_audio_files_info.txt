@@ -16,6 +16,8 @@ audio/lamour_toujours_remix.xm
 1794284128.6482623
 audio/monsterboostdoo.wav
 1793691165.3564463
+audio/moonsick_burg.xm
+1796185044.749824
 audio/mute.wav
 1788911327.847423
 audio/player_hurt.wav

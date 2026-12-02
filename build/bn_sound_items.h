@@ -9,9 +9,9 @@ namespace bn::sound_items
     constexpr inline sound_item healdoo(59);
     constexpr inline sound_item honk(60);
     constexpr inline sound_item monsterboostdoo(82);
-    constexpr inline sound_item mute(83);
-    constexpr inline sound_item player_hurt(84);
-    constexpr inline sound_item select(94);
+    constexpr inline sound_item mute(95);
+    constexpr inline sound_item player_hurt(96);
+    constexpr inline sound_item select(106);
 }
 
 #endif

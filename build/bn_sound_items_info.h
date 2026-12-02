@@ -12,9 +12,9 @@ namespace bn::sound_items_info
         make_pair(sound_item(59), string_view("healdoo")),
         make_pair(sound_item(60), string_view("honk")),
         make_pair(sound_item(82), string_view("monsterboostdoo")),
-        make_pair(sound_item(83), string_view("mute")),
-        make_pair(sound_item(84), string_view("player_hurt")),
-        make_pair(sound_item(94), string_view("select")),
+        make_pair(sound_item(95), string_view("mute")),
+        make_pair(sound_item(96), string_view("player_hurt")),
+        make_pair(sound_item(106), string_view("select")),
     };
 
     constexpr inline span<const pair<sound_item, string_view>> span(array);

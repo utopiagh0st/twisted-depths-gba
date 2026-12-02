@@ -76,7 +76,7 @@ void Game::update_title() { //use this one as a template of a state change
         _level->load_room(_level->get_starting_room_pos(), _obstacles, _enemies);
         _hud.emplace(true);
         
-        bn::music_items::popkorn.play(_save_data.music_volume);    //banger starts
+        bn::music_items::moonsick_burg.play(_save_data.music_volume);    //banger starts
         
         _state = State::Playing;    //change of state
         bn::blending::set_transparency_alpha(bn::fixed(0.5));

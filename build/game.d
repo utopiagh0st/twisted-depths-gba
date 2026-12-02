@@ -87,6 +87,8 @@ game.o: C:/butano-master/games/twisted-depths-gba/src/game.cpp \
  C:/butano-master/butano/hw/include/bn_hw_sram_constants.h \
  C:/butano-master/butano/include/bn_common.h \
  C:/butano-master/games/twisted-depths-gba/src/save_data_struct.h \
+ C:/butano-master/games/twisted-depths-gba/src/dialogue.h \
+ C:/butano-master/butano/include/bn_string_view.h \
  C:/butano-master/butano/include/bn_music.h \
  C:/butano-master/games/twisted-depths-gba/build/bn_music_items.h \
  C:/butano-master/butano/include/bn_music_item.h \
@@ -101,7 +103,6 @@ game.o: C:/butano-master/games/twisted-depths-gba/src/game.cpp \
  C:/butano-master/games/twisted-depths-gba/build/bn_regular_bg_items_bg_fallen_sunset.h \
  C:/butano-master/games/twisted-depths-gba/build/bn_sprite_items_common_fixed_8x8_font.h \
  C:/butano-master/butano/include/bn_string.h \
- C:/butano-master/butano/include/bn_string_view.h \
  C:/butano-master/butano/include/bn_blending.h
 C:/butano-master/games/twisted-depths-gba/src/game.h:
 C:/butano-master/butano/include/bn_regular_bg_ptr.h:
@@ -191,6 +192,8 @@ C:/butano-master/butano/include/bn_sram.h:
 C:/butano-master/butano/hw/include/bn_hw_sram_constants.h:
 C:/butano-master/butano/include/bn_common.h:
 C:/butano-master/games/twisted-depths-gba/src/save_data_struct.h:
+C:/butano-master/games/twisted-depths-gba/src/dialogue.h:
+C:/butano-master/butano/include/bn_string_view.h:
 C:/butano-master/butano/include/bn_music.h:
 C:/butano-master/games/twisted-depths-gba/build/bn_music_items.h:
 C:/butano-master/butano/include/bn_music_item.h:
@@ -205,5 +208,4 @@ C:/butano-master/games/twisted-depths-gba/build/bn_sprite_items_its_over.h:
 C:/butano-master/games/twisted-depths-gba/build/bn_regular_bg_items_bg_fallen_sunset.h:
 C:/butano-master/games/twisted-depths-gba/build/bn_sprite_items_common_fixed_8x8_font.h:
 C:/butano-master/butano/include/bn_string.h:
-C:/butano-master/butano/include/bn_string_view.h:
 C:/butano-master/butano/include/bn_blending.h:

@@ -1,0 +1,1 @@
+fullbody_portrait_fran_bn_gfx.o: fullbody_portrait_fran_bn_gfx.s
